@@ -3,6 +3,7 @@
 import random
 import time
 import asyncio
+import pandas as pd
 import numpy as np
 from pathlib import Path
 from typing import Dict, List
@@ -221,6 +222,8 @@ async def metaheuristica(
     
     evo_t0 = time.perf_counter()
 
+    historial_metricas = []
+
     for g in range(generaciones):
         gen_t0 = time.perf_counter()
         print(f"\n🌀 Generación {g+1}/{generaciones}")
@@ -263,17 +266,37 @@ async def metaheuristica(
         # Mostramos los mejores individuos de cada objetivo para monitorear
         best_fid = max(poblacion, key=lambda x: x["objetivos"][0])
         best_div = max(poblacion, key=lambda x: x["objetivos"][1])
+
+        # EXTRACCIÓN DE MÉTRICAS GLOBALES
+        inercia_actual = poblacion[0]["metrics_detail"]["pop_inertia"]
+        entropia_actual = poblacion[0]["metrics_detail"]["pop_entropy"]
+        
+        # GUARDAR EN HISTORIAL
+        historial_metricas.append({
+            "Generacion": g + 1,
+            "Max_Fidelidad": best_fid['objetivos'][0],
+            "Max_Diversidad_Individual": best_div['objetivos'][1],
+            "Inercia_Global": inercia_actual,
+            "Entropia_Global": entropia_actual
+        })
         
         gen_dt = time.perf_counter() - gen_t0
-        print(f"   → Max Fidelidad: {best_fid['objetivos'][0]:.4f}")
-        print(f"   → Max Diversidad: {best_div['objetivos'][1]:.4f}")
+        print(f"   → Max Fid: {best_fid['objetivos'][0]:.4f} | Max Div Ind: {best_div['objetivos'][1]:.4f}")
+        print(f"   → Inercia Global: {inercia_actual:.4f} | Entropía: {entropia_actual:.4f}") # Print nuevo
         print(f"   → Tiempo Gen: {gen_dt:.2f}s")
-
+    
     evo_dt = time.perf_counter() - evo_t0
     
-    # Guardar tiempo total
     with open(outdir / "runtime.tmp", "a", encoding="utf-8") as f:
         f.write(f"evolution_sec={evo_dt:.6f}\n")
+    
+    # GUARDAR CSV EVOLUCIÓN
+    try:
+        df_hist = pd.DataFrame(historial_metricas)
+        df_hist.to_csv(outdir / "evolucion_metricas.csv", index=False)
+        print(f"📈 Historial guardado en: {outdir / 'evolucion_metricas.csv'}")
+    except Exception as e:
+        print(f"⚠️ No se pudo guardar el CSV de evolución: {e}")
         
     # La población final contiene el Frente de Pareto aproximado
     return poblacion

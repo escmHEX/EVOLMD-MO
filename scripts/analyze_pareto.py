@@ -63,7 +63,7 @@ def calculate_topsis_scores(candidates):
     
     return topsis_scores.tolist()
 
-def run_hybrid_selection(data, n_select=5, lambda_param=0.35, max_fidelity_threshold=0.99, min_fidelity_threshold=0.25):
+def run_hybrid_selection(data, n_select=5, lambda_param=0.25, max_fidelity_threshold=0.95, min_fidelity_threshold=0.22):
     print(f" Análisis MCDM (TOPSIS + MMR)...")
     model = SentenceTransformer('all-MiniLM-L6-v2')
     
@@ -135,8 +135,8 @@ def main():
     parser.add_argument("--folder", type=str, required=True, help="Carpeta en 'exec/'")
     parser.add_argument("--top-k", type=int, default=5)
     parser.add_argument("--lambda-param", type=float, default=0.6)
-    parser.add_argument("--max-fidelity", type=float, default=0.99)
-    parser.add_argument("--min-fidelity", type=float, default=0.25)
+    parser.add_argument("--max-fidelity", type=float, default=0.95)
+    parser.add_argument("--min-fidelity", type=float, default=0.22)
     args = parser.parse_args()
 
     base_path = Path("exec") / args.folder

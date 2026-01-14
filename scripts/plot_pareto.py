@@ -24,6 +24,7 @@ def main():
     # Intentamos cargar también la selección final para destacarla
     # Probamos los nombres que hemos usado
     selection_files = [
+        base_path / "pareto_ranked.json",
         base_path / "final_selection_mmr.json",
         base_path / "final_selection_nli.json",
         base_path / "final_selection_hybrid.json"
@@ -52,7 +53,7 @@ def main():
     # Plotear todos los individuos del frente
     plt.scatter(fidelities, diversities, 
                 c='dodgerblue', alpha=0.6, edgecolors='w', s=80, 
-                label='Individuos (Pareto Front)')
+                label='Individuals')
 
     # 3. Destacar Seleccionados (si existen)
     if selection_file:
@@ -63,7 +64,7 @@ def main():
             
             plt.scatter(sel_fid, sel_div, 
                         c='crimson', marker='*', s=200, edgecolors='black', zorder=10,
-                        label=f'Seleccionados ({selection_file.name})')
+                        label=f'Selected individuals')
             
             # Etiquetar los puntos seleccionados
             for i, (x, y) in enumerate(zip(sel_fid, sel_div)):
@@ -71,9 +72,9 @@ def main():
                              textcoords='offset points', fontsize=9, fontweight='bold')
 
     # 4. Detalles Visuales
-    plt.title(f'Espacio de Objetivos: Fidelidad vs. Diversidad\n({args.folder})', fontsize=14)
-    plt.xlabel('Fidelidad (SBERT) $\\rightarrow$ Mejor', fontsize=12)
-    plt.ylabel('Diversidad (Novedad + Entropía) $\\rightarrow$ Mejor', fontsize=12)
+    plt.title(f'Pareto Front Trade-Off', fontsize=14)
+    plt.xlabel('Fidelity', fontsize=12)
+    plt.ylabel('Diversity', fontsize=12)
     plt.legend()
     plt.grid(True, linestyle='--', alpha=0.7)
 

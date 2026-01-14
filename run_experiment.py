@@ -6,14 +6,7 @@ from pathlib import Path
 
 # --- TEXTOS DE REFERENCIA PARA LA PRUEBA BATCH ---
 BATCH_TEXTS = [
-    # Caso 1: Italia / Advertencia
-    "brother just look italy case first few case came 31st jan now italy top the death list corona viruse cases boom very fast medical facility is also not good in south east asia and you have neighbor worst conditions your government be very careful",
-    
-    # Caso 2: Salud Mental / Ansiedad
-    "this quarantine has kicked my depression up a couple notches thanks to my work and routine being void now and im effectively avoiding my phone now bc everyone is nuts sending corona stuff dont blame them but christ the anxiety is driving me up the Wall",
-    
-    # Caso 3: Finanzas / Negocios
-    "update our action center has been udpated with more information about restaurant shutdowns and disaster financing options for smbs"
+    "why dont youwake me up when corona ends"
 ]
 
 def get_latest_folder(exec_path: Path):

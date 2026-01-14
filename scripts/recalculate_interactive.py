@@ -25,14 +25,14 @@ except ImportError as e:
 # --- 2. CONFIGURACIÓN ---
 DEFAULT_CONFIG = {
     "top_k": 5,
-    "lambda_param": 0.25,
+    "lambda_param": 0.35,
     "max_fidelity": 0.85,
     "min_fidelity": 0.25
 }
 
 def get_exec_folders():
     """Busca la carpeta exec en la raíz del proyecto."""
-    exec_path = project_root / "exec" / "TESTS" / "GA_nuevo(exp)"
+    exec_path = project_root / "exec" / "TESTS" / "GA_nuevo"
     
     if not exec_path.exists():
         print(f"\n❌ ERROR: No se encuentra la carpeta 'exec'.")
