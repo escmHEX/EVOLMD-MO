@@ -23,6 +23,7 @@ from metrics.diversity import (
     calculate_entity_entropy, 
     calculate_individual_diversity_score
 )
+from metrics.reports import append_population_history
 
 from sentence_transformers import SentenceTransformer
 import spacy
@@ -279,6 +280,7 @@ async def metaheuristica(
             "Inercia_Global": inercia_actual,
             "Entropia_Global": entropia_actual
         })
+        append_population_history(outdir, g + 1, poblacion)
         
         gen_dt = time.perf_counter() - gen_t0
         print(f"   → Max Fid: {best_fid['objetivos'][0]:.4f} | Max Div Ind: {best_div['objetivos'][1]:.4f}")
